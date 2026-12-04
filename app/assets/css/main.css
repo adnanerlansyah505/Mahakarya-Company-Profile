@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  /* ------------------------------------------------------------------
+   * Typography
+   * ------------------------------------------------------------------ */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* ------------------------------------------------------------------
+   * Brand palette
+   * Anchors: navy-900 #142B45, navy-600 #34536F,
+   * charcoal-900 #202B36, charcoal-600 #4B5563,
+   * orange-500 #F28C28, safety-500 #F4C542.
+   * ------------------------------------------------------------------ */
+  --color-navy-50: #f3f6fa;
+  --color-navy-100: #e6edf5;
+  --color-navy-200: #c9d8e7;
+  --color-navy-300: #a3bad2;
+  --color-navy-400: #7698b8;
+  --color-navy-500: #52779a;
+  --color-navy-600: #34536f;
+  --color-navy-700: #2a445c;
+  --color-navy-800: #1f3449;
+  --color-navy-900: #142b45;
+  --color-navy-950: #0a1a2a;
+
+  --color-charcoal-50: #f5f6f8;
+  --color-charcoal-100: #e9ecf0;
+  --color-charcoal-200: #d5dae1;
+  --color-charcoal-300: #b6bec9;
+  --color-charcoal-400: #8f9aa9;
+  --color-charcoal-500: #6b7787;
+  --color-charcoal-600: #4b5563;
+  --color-charcoal-700: #3a4350;
+  --color-charcoal-800: #2c3743;
+  --color-charcoal-900: #202b36;
+  --color-charcoal-950: #131b24;
+
+  --color-orange-50: #fef7ed;
+  --color-orange-100: #fdebd4;
+  --color-orange-200: #fad5a8;
+  --color-orange-300: #f7ba72;
+  --color-orange-400: #f5a249;
+  --color-orange-500: #f28c28;
+  --color-orange-600: #db7411;
+  --color-orange-700: #b65b0e;
+  --color-orange-800: #91480e;
+  --color-orange-900: #753b10;
+  --color-orange-950: #402008;
+
+  --color-safety-50: #fefbea;
+  --color-safety-100: #fdf5c4;
+  --color-safety-200: #fae98b;
+  --color-safety-300: #f7da5b;
+  --color-safety-400: #f5ce44;
+  --color-safety-500: #f4c542;
+  --color-safety-600: #d6a61e;
+  --color-safety-700: #af8416;
+  --color-safety-800: #8a6818;
+  --color-safety-900: #6e5418;
+  --color-safety-950: #3e2e08;
+
+  /* Flat brand values */
+  --color-offwhite: #f7f8fa;
+  --color-body: var(--color-charcoal-600);
+
+  /* ------------------------------------------------------------------
+   * Layout
+   * ------------------------------------------------------------------ */
+  --container-page: 80rem;
+  --container-narrow: 48rem;
+  --container-wide: 90rem;
+
+  /* ------------------------------------------------------------------
+   * Elevation
+   * ------------------------------------------------------------------ */
+  --shadow-card: 0 1px 2px 0 rgb(20 43 69 / 0.04),
+    0 12px 32px -16px rgb(20 43 69 / 0.16);
+  --shadow-card-hover: 0 2px 4px 0 rgb(20 43 69 / 0.06),
+    0 20px 48px -20px rgb(20 43 69 / 0.24);
+  --shadow-header: 0 1px 0 0 rgb(20 43 69 / 0.06);
+
+  /* ------------------------------------------------------------------
+   * Motion
+   * ------------------------------------------------------------------ */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------
+ * Nuxt UI semantic mapping
+ * ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+
+  --ui-radius: 0.25rem;
+  --ui-container: var(--container-page);
+
+  --ui-primary: var(--color-orange-500);
+  --ui-secondary: var(--color-navy-600);
+  --ui-info: var(--color-navy-600);
+  --ui-warning: var(--color-safety-500);
+
+  --ui-text: var(--color-charcoal-600);
+  --ui-text-toned: var(--color-charcoal-600);
+  --ui-text-highlighted: var(--color-charcoal-900);
+
+  --ui-border: var(--color-charcoal-200);
+  --ui-border-muted: var(--color-charcoal-200);
+  --ui-border-accented: var(--color-charcoal-300);
+
+  --ui-bg-muted: var(--color-offwhite);
+  --ui-bg-elevated: var(--color-charcoal-100);
+  --ui-bg-accented: var(--color-charcoal-200);
+}
+
+/* --------------------------------------------------------------------
+ * Base application styles
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-offwhite font-sans text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-balance text-navy-900;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-safety-300);
+    color: var(--color-navy-950);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline-color: var(--color-orange-500);
+  }
+}
+
+/* --------------------------------------------------------------------
+ * Shared layout utility
+ * 64px mobile / 80px tablet / 112px desktop
+ * ------------------------------------------------------------------ */
+@utility section-y {
+  padding-block: 4rem;
+
+  @media (min-width: 40rem) {
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 64rem) {
+    padding-block: 7rem;
+  }
+}
