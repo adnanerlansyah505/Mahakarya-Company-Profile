@@ -36,6 +36,13 @@ export default defineNuxtConfig({
     ],
   },
 
+  runtimeConfig: {
+    public: {
+      // Set NUXT_PUBLIC_SHOW_DEMO_CONTENT=true untuk menampilkan data demo di produksi (Vercel).
+      showDemoContent: false,
+    },
+  },
+
   app: {
     head: {
       htmlAttrs: { lang: 'id' },
