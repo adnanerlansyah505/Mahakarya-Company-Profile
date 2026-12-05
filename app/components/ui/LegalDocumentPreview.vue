@@ -35,6 +35,10 @@ const primaryValue = computed(
   () => props.document?.status ?? props.document?.documentNumber ?? '—',
 )
 
+const downloadFileName = computed(() =>
+  props.document ? `${props.document.title}.pdf` : 'dokumen-legalitas.pdf',
+)
+
 function clearLoadTimeout() {
   if (loadTimeout) {
     clearTimeout(loadTimeout)
@@ -269,7 +273,7 @@ onBeforeUnmount(() => {
       <BaseButton
         v-if="hasApprovedPreview && previewPath"
         :href="previewPath"
-        download
+        :download="downloadFileName"
         variant="primary"
         icon="i-lucide-download"
       >
