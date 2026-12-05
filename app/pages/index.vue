@@ -40,6 +40,7 @@ useHead({
   <div>
     <HeroSection />
     <AboutSection />
+    <LegalitiesSection />
     <ServicesSection />
     <!-- <CoverageSection /> -->
     <PortfolioSection />
