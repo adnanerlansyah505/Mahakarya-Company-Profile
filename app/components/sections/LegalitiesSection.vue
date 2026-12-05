@@ -17,7 +17,7 @@ function openPreview(document: LegalDocumentItem) {
 <template>
   <section id="legalitas" class="section-y scroll-mt-24 bg-offwhite">
     <AppContainer>
-      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           eyebrow="Legalitas Perusahaan"
           eyebrow-line
@@ -28,13 +28,13 @@ function openPreview(document: LegalDocumentItem) {
           class="max-w-3xl"
         />
 
-        <div class="flex flex-col gap-2 self-start sm:flex-row md:flex-col md:self-auto md:items-end lg:flex-row lg:items-center">
+        <div class="flex flex-col gap-2 self-start sm:flex-row lg:self-auto lg:justify-end">
           <BaseButton
             to="/legalitas/dokumen"
             variant="outline"
             icon="i-lucide-book-open"
             trailing-icon="i-lucide-arrow-right"
-            class="shrink-0"
+            class="shrink-0 whitespace-nowrap"
           >
             Buka Halaman Legalitas
           </BaseButton>
@@ -46,7 +46,7 @@ function openPreview(document: LegalDocumentItem) {
             variant="outline"
             icon="i-lucide-file-text"
             trailing-icon="i-lucide-external-link"
-            class="shrink-0"
+            class="shrink-0 whitespace-nowrap"
           >
             Buka File PDF
           </BaseButton>
