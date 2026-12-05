@@ -2,12 +2,13 @@
 import {
   legalDocumentPageCount,
   legalDocuments,
+  legalDocumentsCombinedPath,
 } from '~/data/legal-documents'
 
 const route = useRoute()
 const router = useRouter()
 
-const sourceUrl = '/api/legal-documents/combined'
+const sourceUrl = legalDocumentsCombinedPath
 const combinedDownloadName = 'Dokumen-Legalitas-PT-Mahakarya-Bangunan-Nusantara.pdf'
 
 const isDownloading = ref(false)
@@ -38,7 +39,9 @@ async function downloadCombinedDocument() {
     link.click()
     link.remove()
 
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+    // Keep the object URL alive long enough for the browser to finish writing
+    // the downloaded file, then release it.
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000)
   } catch (error) {
     console.error('Gagal mengunduh dokumen legalitas', error)
     downloadError.value = 'Dokumen gagal diunduh. Silakan coba lagi.'

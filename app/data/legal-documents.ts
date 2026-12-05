@@ -71,6 +71,9 @@ export const legalDocuments: LegalDocumentItem[] = [
   },
 ]
 
+/** Public endpoint for the combined PDF used by the viewer and direct link. */
+export const legalDocumentsCombinedPath = '/api/legal-documents/combined'
+
 export const legalDocumentPageCount = Math.max(
   ...legalDocuments.map(document => document.endPage),
 )
