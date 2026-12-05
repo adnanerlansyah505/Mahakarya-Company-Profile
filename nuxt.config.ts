@@ -6,10 +6,20 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
 
+  nitro: {
+    serverAssets: [
+      {
+        baseName: 'legal-documents',
+        dir: 'server/assets/legal-documents',
+      },
+    ],
+  },
+
   components: [
     { path: '~/components/ui', pathPrefix: false },
     { path: '~/components/layout', pathPrefix: false },
     { path: '~/components/sections', pathPrefix: false },
+    { path: '~/components/legal', pathPrefix: false },
   ],
 
   typescript: {
