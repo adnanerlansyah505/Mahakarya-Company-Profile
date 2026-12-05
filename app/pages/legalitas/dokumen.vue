@@ -8,6 +8,44 @@ const route = useRoute()
 const router = useRouter()
 
 const sourceUrl = '/api/legal-documents/combined'
+const combinedDownloadName = 'Dokumen-Legalitas-PT-Mahakarya-Bangunan-Nusantara.pdf'
+
+const isDownloading = ref(false)
+const downloadError = ref<string | null>(null)
+
+async function downloadCombinedDocument() {
+  if (isDownloading.value) {
+    return
+  }
+
+  isDownloading.value = true
+  downloadError.value = null
+
+  try {
+    const response = await fetch(sourceUrl, { cache: 'no-store' })
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`)
+    }
+
+    const blob = await response.blob()
+    const objectUrl = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+
+    link.href = objectUrl
+    link.download = combinedDownloadName
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+  } catch (error) {
+    console.error('Gagal mengunduh dokumen legalitas', error)
+    downloadError.value = 'Dokumen gagal diunduh. Silakan coba lagi.'
+  } finally {
+    isDownloading.value = false
+  }
+}
 
 const initialGroupId = computed(() => {
   const queryValue = route.query.dokumen
@@ -75,13 +113,47 @@ useSeoMeta({
             class="max-w-3xl"
           />
 
-          <div class="flex flex-wrap gap-2 lg:justify-end">
-            <span class="border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/80">
-              {{ legalDocumentPageCount }} halaman
-            </span>
-            <span class="border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/80">
-              {{ legalDocuments.length }} dokumen
-            </span>
+          <div class="flex flex-col gap-3 lg:items-end">
+            <div class="flex flex-wrap gap-2 lg:justify-end">
+              <span class="border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/80">
+                {{ legalDocumentPageCount }} halaman
+              </span>
+              <span class="border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/80">
+                {{ legalDocuments.length }} dokumen
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 lg:justify-end">
+              <BaseButton
+                :href="sourceUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outline-light"
+                size="sm"
+                icon="i-lucide-external-link"
+              >
+                Lihat Dokumen di Tab Baru
+              </BaseButton>
+
+              <BaseButton
+                variant="primary"
+                size="sm"
+                icon="i-lucide-download"
+                :loading="isDownloading"
+                :disabled="isDownloading"
+                @click="downloadCombinedDocument"
+              >
+                Unduh Dokumen
+              </BaseButton>
+            </div>
+
+            <p
+              v-if="downloadError"
+              class="text-xs font-medium text-orange-300 lg:text-right"
+              role="alert"
+            >
+              {{ downloadError }}
+            </p>
           </div>
         </div>
 
