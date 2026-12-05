@@ -33,7 +33,7 @@ export const site: SiteConfig = {
     "JL.	MAPLE	BARAT	3	BLOK	CF	05	CLUSTER	MAPLE	SUMMARECON BEKASI,	Desa/Kelurahan	Harapanmulya,	Kec.	Medansatria,	Kota	Bekasi, Provinsi	Jawa	Barat.",
   phone: "62811191946",
   phoneUrl: "tel:+62811191946",
-  whatsapp: "+620811191946",
+  whatsapp: "+62811191946",
   whatsappUrl: "https://wa.me/62811191946",
   email: "Mahakaryabangunnusantara7@gmail.com",
   emailUrl: "mailto:Mahakaryabangunnusantara7@gmail.com",
