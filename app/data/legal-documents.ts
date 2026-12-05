@@ -12,18 +12,21 @@ export interface LegalDocumentItem {
   status?: string
   issueDate: string
   icon: string
-  approvedForPublic: boolean
-  publicPreviewPath: string | null
+  startPage: number
+  endPage: number
+  publicPreviewPath: string
 }
 
 /**
- * Metadata dokumen legalitas yang ditampilkan pada situs.
+ * Metadata dokumen legalitas PT Mahakarya Bangunan Nusantara.
  *
- * Pemilik proyek telah memberikan persetujuan eksplisit untuk menampilkan
- * dokumen asli. Berkas PDF disimpan di `app/assets/images/documents/` dan
- * diproses sebagai aset oleh Vite, sehingga tidak perlu menyalinnya ke
- * `public/documents/`. Tinjau kembali persetujuan ini sebelum menambahkan
- * atau mengganti dokumen.
+ * Nomor halaman mengikuti urutan PDF gabungan:
+ * - Akta Pendirian: halaman 1-24
+ * - Pengesahan Badan Hukum: halaman 25-26
+ * - NIB: halaman 27-32
+ *
+ * `publicPreviewPath` dipakai oleh pratinjau individual pada section Legalitas.
+ * PDF gabungan untuk viewer dedicated disimpan sebagai server asset.
  */
 export const legalDocuments: LegalDocumentItem[] = [
   {
@@ -35,7 +38,8 @@ export const legalDocuments: LegalDocumentItem[] = [
     documentNumber: '06',
     issueDate: '28 Juli 2026',
     icon: 'i-lucide-file-text',
-    approvedForPublic: true,
+    startPage: 1,
+    endPage: 24,
     publicPreviewPath: aktaPendirianDocument,
   },
   {
@@ -47,7 +51,8 @@ export const legalDocuments: LegalDocumentItem[] = [
     documentNumber: 'AHU-0061175.AH.01.01.TAHUN 2026',
     issueDate: '30 Juli 2026',
     icon: 'i-lucide-shield-check',
-    approvedForPublic: true,
+    startPage: 25,
+    endPage: 26,
     publicPreviewPath: pengesahanBadanHukumDocument,
   },
   {
@@ -60,7 +65,22 @@ export const legalDocuments: LegalDocumentItem[] = [
     status: 'NIB diterbitkan melalui sistem OSS.',
     issueDate: '10 Agustus 2026',
     icon: 'i-lucide-clipboard-check',
-    approvedForPublic: true,
+    startPage: 27,
+    endPage: 32,
     publicPreviewPath: nibDocument,
   },
 ]
+
+export const legalDocumentPageCount = Math.max(
+  ...legalDocuments.map(document => document.endPage),
+)
+
+export function findLegalDocumentGroup(id: string | null | undefined) {
+  return legalDocuments.find(document => document.id === id) ?? legalDocuments[0]!
+}
+
+export function findLegalDocumentGroupForPage(pageNumber: number) {
+  return legalDocuments.find(
+    document => pageNumber >= document.startPage && pageNumber <= document.endPage,
+  ) ?? legalDocuments[0]!
+}
