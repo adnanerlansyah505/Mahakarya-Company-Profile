@@ -9,7 +9,7 @@ const ASSET_NAME = 'Dokumen_Legalitas_PT_Mahakarya_Bangunan_Nusantara_Gabungan.p
 /**
  * Dokumen gabungan disimpan sebagai server asset, bukan sebagai file statis
  * di folder public. Endpoint ini menjadi satu-satunya jalur untuk memuat PDF
- * ke viewer dan tidak menyediakan tautan unduhan langsung di UI.
+ * ke viewer sekaligus menyediakan berkas yang dapat diunduh dari halaman.
  */
 export default defineEventHandler(async (event) => {
   const storage = useStorage('assets:legal-documents')
