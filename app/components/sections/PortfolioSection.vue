@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { portfolioItems } from '~/data/portfolio'
-
-const { published } = useDemoContent()
-const visibleItems = computed(() => published(portfolioItems))
 </script>
 
 <template>
@@ -11,14 +8,14 @@ const visibleItems = computed(() => published(portfolioItems))
       <SectionHeading
         eyebrow="04 / Portofolio"
         title="Dokumentasi dan Portofolio Proyek."
-        description="Dokumentasi proyek yang dikerjakan PT Mahakarya Bangunan Nusantara, mencakup konstruksi, infrastruktur, instalasi, serta layanan arsitektural."
+        description="Dokumentasi proyek yang telah dikerjakan PT Mahakarya Bangunan Nusantara, mencakup konstruksi, infrastruktur, instalasi, serta layanan arsitektural."
         as="h2"
         class="max-w-2xl"
       />
 
-      <div v-if="visibleItems.length > 0" class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <div v-if="portfolioItems.length > 0" class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         <PortfolioCard
-          v-for="item in visibleItems"
+          v-for="item in portfolioItems"
           :key="item.id"
           :item="item"
         />
