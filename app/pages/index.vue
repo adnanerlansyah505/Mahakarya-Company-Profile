@@ -44,6 +44,7 @@ useHead({
     <ServicesSection />
     <!-- <CoverageSection /> -->
     <PortfolioSection />
+    <OngoingProjectsSection />
     <TestimonialsSection />
     <ContactCtaSection />
   </div>

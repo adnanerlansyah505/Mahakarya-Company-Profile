@@ -1,72 +1,80 @@
+import portfolio1 from '~/assets/images/portfolios/portfolio-1.png?url'
+import portfolio2 from '~/assets/images/portfolios/portfolio-2.png?url'
+import portfolio3 from '~/assets/images/portfolios/portfolio-3.png?url'
+import portfolio4 from '~/assets/images/portfolios/portfolio-4.png?url'
+import portfolio5 from '~/assets/images/portfolios/portfolio-5.png?url'
+import portfolio6 from '~/assets/images/portfolios/portfolio-6.png?url'
+import portfolio7 from '~/assets/images/portfolios/portfolio-7.png?url'
+import portfolio8 from '~/assets/images/portfolios/portfolio-8.png?url'
+
 export interface PortfolioItem {
   id: string
   title: string
   category: string
-  description: string
   image: string
   imageAlt: string
-  location: string
-  year: string
-  /**
-   * Tandai true untuk data demonstrasi, bukan proyek resmi perusahaan.
-   * Item dengan isDemo: true hanya ditampilkan di lingkungan pengembangan
-   * dan tidak boleh ikut dirilis ke produksi.
-   */
-  isDemo: boolean
 }
 
 /**
- * Data demonstrasi untuk tata letak portofolio.
- * Data ini bukan daftar proyek resmi PT Mahakarya Bangunan Nusantara
- * dan harus diganti dengan data terverifikasi sebelum dipublikasikan.
+ * Portofolio proyek yang telah dikerjakan PT Mahakarya Bangunan Nusantara.
+ * Semua gambar berasal dari aset proyek hunian, sehingga kategorinya
+ * dikelompokkan sebagai pekerjaan konstruksi bangunan.
  */
 export const portfolioItems: PortfolioItem[] = [
   {
-    id: 'demo-hunian-1',
-    title: 'Proyek Pembangunan Gedung Hunian',
+    id: 'maple-cc-27',
+    title: 'Maple CC-27',
     category: 'Konstruksi Bangunan',
-    description:
-      'Perencanaan dan pelaksanaan konstruksi gedung hunian dengan penekanan pada struktur, kenyamanan, dan efisiensi ruang sesuai kebutuhan penghuni.',
-    image: '/images/portfolio/portfolio-1.webp',
-    imageAlt: 'Gedung hunian modern dengan fasad kontemporer',
-    location: 'Lokasi proyek',
-    year: 'Tahun proyek',
-    isDemo: true,
+    image: portfolio1,
+    imageAlt: 'Tampak depan rumah Maple CC-27 dengan fasad modern dan rooftop',
   },
   {
-    id: 'demo-infrastruktur-1',
-    title: 'Proyek Infrastruktur Jalan',
-    category: 'Sipil & Infrastruktur',
-    description:
-      'Pekerjaan konstruksi sipil dan peningkatan kualitas infrastruktur jalan untuk mendukung aksesibilitas dan kelancaran mobilitas lingkungan.',
-    image: '/images/portfolio/portfolio-2.webp',
-    imageAlt: 'Pekerjaan konstruksi jalan dan infrastruktur',
-    location: 'Lokasi proyek',
-    year: 'Tahun proyek',
-    isDemo: true,
+    id: 'vernonia-da-01',
+    title: 'Vernonia DA-01',
+    category: 'Konstruksi Bangunan',
+    image: portfolio2,
+    imageAlt: 'Tampak depan rumah Vernonia DA-01 dengan fasad putih dan carport',
   },
   {
-    id: 'demo-plumbing-elektrikal-1',
-    title: 'Proyek Instalasi Plumbing & Elektrikal',
-    category: 'Plumbing & Elektrikal',
-    description:
-      'Instalasi dan pemeriksaan sistem plumbing, saluran air, serta jaringan kelistrikan untuk mendukung kebutuhan fungsional bangunan.',
-    image: '/images/portfolio/portfolio-3.webp',
-    imageAlt: 'Instalasi sistem plumbing dan kelistrikan bangunan',
-    location: 'Lokasi proyek',
-    year: 'Tahun proyek',
-    isDemo: true,
+    id: 'vernonia-dd-01',
+    title: 'Vernonia DD-01',
+    category: 'Konstruksi Bangunan',
+    image: portfolio3,
+    imageAlt: 'Tampak depan rumah Vernonia DD-01 dengan balkon dan carport',
   },
   {
-    id: 'demo-arsitektural-1',
-    title: 'Proyek Perencanaan Arsitektural',
-    category: 'Layanan Arsitektural',
-    description:
-      'Studi kelayakan dan perencanaan arsitektural yang terstruktur untuk menghasilkan desain yang sesuai kebutuhan dan konteks proyek.',
-    image: '/images/portfolio/portfolio-4.webp',
-    imageAlt: 'Perencanaan dan desain arsitektural bangunan',
-    location: 'Lokasi proyek',
-    year: 'Tahun proyek',
-    isDemo: true,
+    id: 'vernonia-dg-02',
+    title: 'Vernonia DG-02',
+    category: 'Konstruksi Bangunan',
+    image: portfolio4,
+    imageAlt: 'Tampak depan rumah Vernonia DG-02 dengan fasad klasik modern',
+  },
+  {
+    id: 'cluster-maple-cf-23',
+    title: 'Cluster Maple blok CF-23',
+    category: 'Konstruksi Bangunan',
+    image: portfolio5,
+    imageAlt: 'Tampak depan rumah Cluster Maple blok CF-23 dengan carport',
+  },
+  {
+    id: 'maple-cd-32',
+    title: 'Maple blok CD-32',
+    category: 'Konstruksi Bangunan',
+    image: portfolio6,
+    imageAlt: 'Tampak depan rumah Maple blok CD-32 dengan aksen cokelat',
+  },
+  {
+    id: 'maple-cd-38',
+    title: 'Maple CD-38',
+    category: 'Konstruksi Bangunan',
+    image: portfolio7,
+    imageAlt: 'Tampak depan rumah Maple CD-38 dengan fasad kayu modern',
+  },
+  {
+    id: 'maple-cb-02',
+    title: 'Maple blok CB-02',
+    category: 'Konstruksi Bangunan',
+    image: portfolio8,
+    imageAlt: 'Tampak depan rumah Maple blok CB-02 dengan taman dan fasad modern',
   },
 ]

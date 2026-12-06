@@ -25,7 +25,7 @@ const whatsappExternal = computed(() => whatsappHref.value.startsWith('http'))
           <div class="max-w-2xl">
             <p class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-orange-300">
               <span class="h-px w-8 bg-orange-400" aria-hidden="true" />
-              06 / Mulai Konsultasi
+              07 / Mulai Konsultasi
             </p>
             <h2 class="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
               Rencanakan Proyek Anda Bersama Kami.

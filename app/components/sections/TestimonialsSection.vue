@@ -9,7 +9,7 @@ const visibleItems = computed(() => published(testimonials))
   <section id="testimoni" class="section-y scroll-mt-24 bg-offwhite">
     <AppContainer>
       <SectionHeading
-        eyebrow="05 / Testimoni"
+        eyebrow="06 / Testimoni"
         title="Kepercayaan Dibangun Melalui Kerja Sama."
         description="Umpan balik dari klien dan mitra yang turut berperan dalam setiap tahap perencanaan dan pelaksanaan pekerjaan."
         align="center"
